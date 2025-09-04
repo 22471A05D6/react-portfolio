@@ -1,0 +1,240 @@
+/* Header/Navbar Styles */
+.navbar {
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background-color: rgba(15, 23, 42, 0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .navbar-brand {
+    color: var(--text-color) !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.navbar .navbar-brand:hover {
+    transform: translateY(-2px);
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+.navbar .nav-link {
+    color: var(--text-color) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+    transform: translateY(-1px);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: var(--primary-color) !important;
+    font-weight: 700 !important;
+    transform: scale(1.05);
+    text-shadow: 0 0 1px rgba(0, 123, 255, 0.3);
+}
+
+/* Light theme specific styles */
+[data-theme="light"] .navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+[data-theme="light"] .navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .nav-link.active {
+    color: var(--primary-color) !important;
+    background-color: rgba(0, 123, 255, 0.1);
+    border-radius: 8px;
+}
+
+/* Theme Toggle Button */
+#theme-toggle-button {
+    font-size: 12px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 4em;
+    cursor: pointer;
+    margin-left: 10px;
+    height: 100%;
+    transform: translateY(1px);
+}
+
+.nav-item #theme-toggle-button {
+    margin-top: 0;
+}
+
+.navbar .nav-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Hide default HTML checkbox */
+#toggle {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+#container,
+#patches,
+#stars,
+#button,
+#sun,
+#moon,
+#cloud {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.25s;
+}
+
+/* night sky background */
+#toggle:checked + svg #container {
+    fill: #2b4360;
+}
+
+/* move button to right when checked */
+#toggle:checked + svg #button {
+    transform: translate(28px, 2.333px);
+}
+
+/* show/hide sun and moon based on checkbox state */
+#sun {
+    opacity: 1;
+}
+
+#toggle:checked + svg #sun {
+    opacity: 0;
+}
+
+#moon {
+    opacity: 0;
+}
+
+#toggle:checked + svg #moon {
+    opacity: 1;
+}
+
+/* show or hide background items on checkbox state */
+#cloud {
+    opacity: 1;
+}
+
+#toggle:checked + svg #cloud {
+    opacity: 0;
+}
+
+#stars {
+    opacity: 0;
+}
+
+#toggle:checked + svg #stars {
+    opacity: 1;
+}
+
+/* Navbar Toggler */
+.navbar-toggler {
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+    border-color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (min-width: 992px) {
+    .nav-item {
+        margin: 0 0.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1.2rem;
+    }
+    
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 30px;
+        background: rgba(0, 123, 255, 0.1);
+        transform: scale(0.8);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::before {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        padding: 1rem 0;
+    }
+    
+    .nav-item {
+        margin: 0.5rem 0;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+    }
+    
+    .nav-link:hover {
+        background: rgba(0, 123, 255, 0.1);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-link {
+        font-size: 0.95rem;
+    }
+    
+    .nav-link.active {
+        font-weight: 700 !important;
+        transform: scale(1.02);
+    }
+    
+    #theme-toggle-button {
+        font-size: 11px;
+        transform: translateY(0);
+    }
+}

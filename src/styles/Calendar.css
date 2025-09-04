@@ -1,0 +1,135 @@
+/* Calendar Floating Action Button */
+.calendar-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 168, 255, 0.3);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.calendar-fab:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 168, 255, 0.4);
+  background: var(--hover-color);
+}
+
+.calendar-fab:active {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.fab-icon {
+  color: white;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.calendar-fab:hover .fab-icon {
+  transform: rotate(15deg);
+}
+
+.fab-tooltip {
+  position: absolute;
+  right: 60px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.fab-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid var(--card-bg);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+
+.calendar-fab:hover .fab-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Light theme specific styles */
+[data-theme="light"] .calendar-fab {
+  background: var(--primary-color);
+  box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+}
+
+[data-theme="light"] .calendar-fab:hover {
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+}
+
+[data-theme="light"] .fab-tooltip {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .fab-tooltip::after {
+  border-left-color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .calendar-fab {
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+  }
+  
+  .fab-icon {
+    font-size: 22px;
+  }
+  
+  .fab-tooltip {
+    right: 65px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-fab {
+    bottom: 15px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+  }
+  
+  .fab-icon {
+    font-size: 24px;
+  }
+  
+  .fab-tooltip {
+    right: 70px;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+}

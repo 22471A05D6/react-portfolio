@@ -1,0 +1,196 @@
+/* Certificates Section Styles */
+#certifications {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.certificate-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    aspect-ratio: 4/3;
+}
+
+.certificate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.certificate-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.certificate-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.certificate-card:hover .certificate-image img {
+    transform: scale(1.1);
+}
+
+.certificate-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    color: white;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.certificate-card:hover .certificate-overlay {
+    opacity: 1;
+}
+
+.certificate-overlay h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+.certificate-overlay p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.1s;
+}
+
+.certificate-card:hover .certificate-overlay h4,
+.certificate-card:hover .certificate-overlay p {
+    transform: translateY(0);
+}
+
+.view-certificate {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.2s;
+}
+
+.view-certificate:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(0) scale(1.05);
+}
+
+.certificate-card:hover .view-certificate {
+    transform: translateY(0);
+}
+
+/* Certificate animations */
+@keyframes certificateAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.certificate-card {
+    animation: certificateAppear 0.6s ease backwards;
+}
+
+.certificates-grid .certificate-card:nth-child(1) { animation-delay: 0.1s; }
+.certificates-grid .certificate-card:nth-child(2) { animation-delay: 0.2s; }
+.certificates-grid .certificate-card:nth-child(3) { animation-delay: 0.3s; }
+.certificates-grid .certificate-card:nth-child(4) { animation-delay: 0.4s; }
+.certificates-grid .certificate-card:nth-child(5) { animation-delay: 0.5s; }
+.certificates-grid .certificate-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Dark mode specific styles */
+[data-theme="dark"] .certificate-overlay {
+    background-color: rgba(18, 18, 18, 0.95);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .certificates-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 0.5rem;
+    }
+
+    .certificate-overlay {
+        padding: 1rem;
+    }
+
+    .certificate-overlay h4 {
+        font-size: 1.1rem;
+    }
+
+    .certificate-overlay p {
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .view-certificate {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificates-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+
+    .certificate-card {
+        aspect-ratio: 3/2;
+    }
+
+    .certificate-overlay {
+        padding: 0.75rem;
+    }
+
+    .certificate-overlay h4 {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .certificate-overlay p {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .view-certificate {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
